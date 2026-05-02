@@ -20,10 +20,21 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from products.views import ProductViewSet
+from products.views import ProductViewSet, CategoryViewSet
+# marketplace/urls.py
+
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
+
+schema_view = get_schema_view(
+    openapi.Info(title="Marketplace API", default_version="v1"),
+    public=True,
+)
+
 
 router = DefaultRouter()
 router.register(r'products', ProductViewSet, basename='products')
+router.register(r'categories', CategoryViewSet, basename='categories')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -33,7 +44,10 @@ urlpatterns = [
     path('api/vendors/', include('vendors.urls')),
     path('api/orders/', include('orders.urls')),
     path('api/payments/', include('payments.urls')),
+    path('api/cart/', include('cart.urls')),
 
-    # router endpoints
+    # router endpoints (includes products)
     path('api/', include(router.urls)),
+
+    path('swagger/', schema_view.with_ui('swagger')),
 ]
