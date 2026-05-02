@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import os
 from pathlib import Path
 from datetime import timedelta
 
@@ -180,3 +180,53 @@ LOGGING = {
         "level": "INFO",
     },
 }
+
+# =================== NEW CONFIGURATIONS ===================
+
+# PayStack Configuration (add your keys here)
+PAYSTACK_SECRET_KEY = 'sk_test_your_key_here'  # Add your test key
+PAYSTACK_PUBLIC_KEY = 'pk_test_your_key_here'  # Add your test key
+PAYMENT_CALLBACK_URL = 'http://localhost:8000/api/payments/webhook/'
+
+# Media files (for product images)
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# Email Configuration (for password reset - add your SMTP settings)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_EMAIL = 'noreply@yourdomain.com'
+DEFAULT_FROM_EMAIL = 'noreply@yourdomain.com'
+# EMAIL_HOST = 'smtp.example.com'
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+# EMAIL_HOST_USER = 'your-email@example.com'
+# EMAIL_HOST_PASSWORD = 'your-password'
+
+# Rate Limiting Configuration
+REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = {
+    'anon': '100/hour',
+    'user': '1000/hour',
+    'password_reset': '5/hour',
+    'login': '10/hour',
+}
+
+# Session Configuration
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7  # 1 week
+SESSION_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+# CORS Configuration (for frontend integration)
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:3000',
+    'http://localhost:8000',
+]
+CORS_ALLOW_CREDENTIALS = True
+
+# Production Settings (uncomment for production)
+# DEBUG = False
+# ALLOWED_HOSTS = ['yourdomain.com', 'www.yourdomain.com']
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SECURE = True
+# CSRF_COOKIE_SECURE = True
